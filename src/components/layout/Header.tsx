@@ -25,10 +25,7 @@ export default function Header() {
             <div className="container flex h-16 items-center">
                 <div className="mr-4 flex">
                     <Link href="/" className="flex items-center space-x-2">
-                        <Logo className="h-8 w-8 text-primary" />
-                        <span className="hidden font-bold sm:inline-block font-headline">
-                            World Adventure Holidays
-                        </span>
+                        <Logo className="h-8 w-auto text-primary" />
                     </Link>
                 </div>
                 <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
@@ -59,8 +56,7 @@ export default function Header() {
                         <SheetContent side="left">
                             <div className="flex flex-col space-y-4">
                                 <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
-                                    <Logo className="h-8 w-8 text-primary" />
-                                    <span className="font-bold font-headline">World Adventure</span>
+                                    <Logo className="h-8 w-auto text-primary" />
                                 </Link>
                                 <nav className="flex flex-col space-y-2">
                                 {navLinks.map((link) => (
