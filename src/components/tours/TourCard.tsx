@@ -42,7 +42,7 @@ export default function TourCard({ tour }: TourCardProps) {
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0">
-          <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button asChild variant="outline" className="w-full">
             <Link href="/contact">Enquire Now</Link>
           </Button>
         </CardFooter>
