@@ -16,7 +16,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     <div className="space-y-4">
                         <Link href="/" className="flex items-center space-x-2">
-                            <Logo className="h-8 w-auto text-primary" />
+                            <Logo className="h-10 w-auto text-primary" />
                         </Link>
                         <p className="text-muted-foreground text-sm">
                             Crafting unforgettable travel experiences since 2024.
