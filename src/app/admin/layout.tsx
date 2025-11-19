@@ -13,8 +13,9 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { BarChart, Briefcase, Globe, Mail, Menu } from 'lucide-react';
+import { Globe, Mail, Menu, BarChart } from 'lucide-react';
 import Logo from '@/components/icons/Logo';
+import { Button } from '@/components/ui/button';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

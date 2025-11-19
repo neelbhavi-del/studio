@@ -5,13 +5,14 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { BarChart, Briefcase, Mail, Users } from 'lucide-react';
+import { LayoutDashboard, Mail, Users } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 
 const stats = [
     { title: "Total Enquiries", value: "1,250", icon: <Mail className="h-6 w-6 text-muted-foreground" />, change: "+12.5%" },
     { title: "Converted Bookings", value: "320", icon: <Briefcase className="h-6 w-6 text-muted-foreground" />, change: "+8.2%" },
     { title: "Active Users", value: "5,800", icon: <Users className="h-6 w-6 text-muted-foreground" />, change: "+2.1%" },
-    { title: "Site Visits", value: "45,920", icon: <BarChart className="h-6 w-6 text-muted-foreground" />, change: "+21.9%" },
+    { title: "Site Visits", value: "45,920", icon: <LayoutDashboard className="h-6 w-6 text-muted-foreground" />, change: "+21.9%" },
 ]
 
 
