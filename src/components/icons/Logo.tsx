@@ -70,7 +70,7 @@ export default function Logo({ className }: { className?: string }) {
         r="15.51"
         fill="none"
         stroke="#508705"
-        stroke-miterlimit="10"
+        strokeMiterlimit="10"
         strokeWidth="2px"
       />
     </svg>
