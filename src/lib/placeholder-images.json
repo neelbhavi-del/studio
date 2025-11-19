@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "A stunning mountain landscape at sunrise, representing adventure.",
+      "imageUrl": "https://images.unsplash.com/photo-1610552050890-fe99536c2615?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3VudGFpbiUyMGxhbmRzY2FwZXxlbnwwfHx8fDE3NjM1MTgzMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "tour-paris",
+      "description": "Eiffel Tower in Paris",
+      "imageUrl": "https://images.unsplash.com/photo-1431274172761-fca41d930114?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlaWZmZWwlMjB0b3dlcnxlbnwwfHx8fDE3NjM1NDc3NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "eiffel tower"
+    },
+    {
+      "id": "tour-rome",
+      "description": "Colosseum in Rome",
+      "imageUrl": "https://images.unsplash.com/photo-1707985664379-c0d3fe6c7608?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb2xvc3NldW0lMjByb21lfGVufDB8fHx8MTc2MzUyNTA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "colosseum rome"
+    },
+    {
+      "id": "tour-kyoto",
+      "description": "Temples in Kyoto",
+      "imageUrl": "https://images.unsplash.com/photo-1614360380098-63e2fbfda70b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxreW90byUyMHRlbXBsZXxlbnwwfHx8fDE3NjM1NDQzMjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kyoto temple"
+    },
+    {
+      "id": "tour-cairo",
+      "description": "Pyramids of Giza in Cairo",
+      "imageUrl": "https://images.unsplash.com/photo-1663192365262-ae9f884ac8b6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxnaXphJTIwcHlyYW1pZHN8ZW58MHx8fHwxNzYzNDYyMDc1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "giza pyramids"
+    },
+    {
+      "id": "tour-new-york",
+      "description": "New York City skyline",
+      "imageUrl": "https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxuZXclMjB5b3JrfGVufDB8fHx8MTc2MzQ3NjY4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "new york"
+    },
+    {
+      "id": "tour-sydney",
+      "description": "Sydney Opera House",
+      "imageUrl": "https://images.unsplash.com/photo-1579936806775-083556ee5c39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzeWRuZXklMjBvcGVyYXxlbnwwfHx8fDE3NjM0OTc3ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sydney opera"
+    },
+    {
+      "id": "tour-rio",
+      "description": "Christ the Redeemer in Rio de Janeiro",
+      "imageUrl": "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaW8lMjBkZSUyMGphbmVpcm98ZW58MHx8fHwxNzYzNTMyMDkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rio de janeiro"
+    },
+    {
+      "id": "tour-barcelona",
+      "description": "Sagrada Familia in Barcelona",
+      "imageUrl": "https://images.unsplash.com/photo-1667750542300-f671647bbfc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiYXJjZWxvbmElMjBzYWdyYWRhfGVufDB8fHx8MTc2MzU1NTU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "barcelona sagrada"
+    }
+  ]
 }
