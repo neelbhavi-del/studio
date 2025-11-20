@@ -6,7 +6,7 @@ import { CreateBookingForm } from '@/components/admin/CreateBookingForm';
 
 export default function NewBookingPage() {
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-full mx-auto">
       <div className="flex items-center gap-4 mb-6">
         <Button asChild variant="outline" size="icon">
           <Link href="/admin/bookings">
