@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "../theme-toggle";
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -43,7 +45,8 @@ export default function Header() {
                         </Link>
                     ))}
                 </nav>
-                <div className="flex flex-1 items-center justify-end space-x-4">
+                <div className="flex flex-1 items-center justify-end space-x-2">
+                    <ThemeToggle />
                      <Button asChild className="hidden md:inline-flex bg-primary text-primary-foreground hover:bg-primary/90">
                         <Link href="/admin">Admin Portal</Link>
                     </Button>
