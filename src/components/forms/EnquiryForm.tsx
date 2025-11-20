@@ -21,7 +21,7 @@ import { Loader2 } from "lucide-react"
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
-  phone: z.string().optional(),
+  phone: z.string().min(1, { message: "Phone number is required." }),
   destination: z.string().min(2, { message: "Destination must be at least 2 characters." }),
   dates: z.string().optional(),
   message: z.string().min(10, { message: "Message must be at least 10 characters." }),
@@ -81,7 +81,7 @@ export function EnquiryForm() {
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Phone Number (Optional)</FormLabel>
+              <FormLabel>Phone Number</FormLabel>
               <FormControl>
                 <Input placeholder="+1 (555) 123-4567" {...field} />
               </FormControl>

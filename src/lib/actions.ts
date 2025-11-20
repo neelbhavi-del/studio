@@ -10,7 +10,7 @@ import { revalidatePath } from 'next/cache';
 const enquirySchema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
-  phone: z.string().optional(),
+  phone: z.string().min(1, { message: "Phone number is required." }),
   destination: z.string().min(2),
   dates: z.string().optional(),
   message: z.string().min(10),
