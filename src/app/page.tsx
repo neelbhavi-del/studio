@@ -12,6 +12,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
 
@@ -31,6 +33,10 @@ export default async function Home() {
             </Button>
           </SheetTrigger>
           <SheetContent className="w-full sm:max-w-md">
+             <SheetHeader>
+                <SheetTitle className="sr-only">Quick Enquiry</SheetTitle>
+                <CardDescription className="sr-only">Have a question? We'd love to hear from you.</CardDescription>
+            </SheetHeader>
             <Card className="border-none shadow-none">
               <CardHeader>
                 <CardTitle>Send Us a Message</CardTitle>
