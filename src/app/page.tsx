@@ -37,15 +37,9 @@ export default async function Home() {
                 <SheetTitle>Quick Enquiry</SheetTitle>
                 <CardDescription>Have a question? We'd love to hear from you.</CardDescription>
             </SheetHeader>
-            <Card className="border-none shadow-none">
-              <CardHeader>
-                <CardTitle>Send Us a Message</CardTitle>
-                <CardDescription>Have a question? We'd love to hear from you.</CardDescription>
-              </CardHeader>
-              <CardContent>
+            <div className="py-4">
                 <EnquiryForm />
-              </CardContent>
-            </Card>
+            </div>
           </SheetContent>
         </Sheet>
       </div>

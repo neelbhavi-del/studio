@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Logo from "../icons/Logo";
 import { Button } from "../ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { Menu, Plane, Globe, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
@@ -60,10 +60,13 @@ export default function Header() {
                             </Button>
                         </SheetTrigger>
                         <SheetContent side="left">
-                            <div className="flex flex-col space-y-4">
-                                <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
+                            <SheetHeader>
+                               <Link href="/" className="flex items-center space-x-2" onClick={() => setSheetOpen(false)}>
                                     <Logo className="h-10 w-auto" />
                                 </Link>
+                                <SheetTitle className="sr-only">Main Menu</SheetTitle>
+                            </SheetHeader>
+                            <div className="flex flex-col space-y-4 mt-4">
                                 <nav className="flex flex-col space-y-2">
                                 {navLinks.map((link) => (
                                     <Link
