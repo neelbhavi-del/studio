@@ -2,9 +2,7 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    serverComponentsExternalPackages: ['@react-email/components'],
-  },
+  serverExternalPackages: ['@react-email/components'],
 
   typescript: {
     ignoreBuildErrors: true,
