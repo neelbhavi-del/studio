@@ -7,7 +7,7 @@ import { useState } from "react";
 import Logo from "../icons/Logo";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, Plane } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
 
@@ -16,6 +16,7 @@ const navLinks = [
     { href: "/about", label: "About Us" },
     { href: "/destinations", label: "Destinations" },
     { href: "/tours", label: "Tours" },
+    { href: "/flights", label: "Book Your Flight", icon: <Plane className="mr-2 h-4 w-4" /> },
     { href: "/contact", label: "Contact" },
 ];
 
@@ -37,10 +38,11 @@ export default function Header() {
                             key={link.href}
                             href={link.href}
                             className={cn(
-                                "transition-colors hover:text-primary",
+                                "flex items-center transition-colors hover:text-primary",
                                 pathname === link.href ? "text-primary" : "text-muted-foreground"
                             )}
                         >
+                            {link.icon}
                             {link.label}
                         </Link>
                     ))}
@@ -69,10 +71,11 @@ export default function Header() {
                                         href={link.href}
                                         onClick={() => setSheetOpen(false)}
                                         className={cn(
-                                            "px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-secondary",
+                                            "px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-secondary flex items-center",
                                             pathname === link.href ? "bg-secondary text-primary" : "text-muted-foreground"
                                         )}
                                     >
+                                        {link.icon}
                                         {link.label}
                                     </Link>
                                 ))}
