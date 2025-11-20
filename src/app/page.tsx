@@ -27,15 +27,15 @@ export default async function Home() {
       <div className="fixed bottom-4 right-4 z-50">
         <Sheet>
           <SheetTrigger asChild>
-            <Button size="lg" className="rounded-full shadow-lg bg-accent text-accent-foreground hover:bg-accent/90">
+            <Button size="lg" className="rounded-full shadow-lg bg-accent text-accent-foreground hover:bg-accent/90 animate-pulse">
               <Mail className="mr-2 h-5 w-5" />
               Quick Enquiry
             </Button>
           </SheetTrigger>
           <SheetContent className="w-full sm:max-w-md">
              <SheetHeader>
-                <SheetTitle className="sr-only">Quick Enquiry</SheetTitle>
-                <CardDescription className="sr-only">Have a question? We'd love to hear from you.</CardDescription>
+                <SheetTitle>Quick Enquiry</SheetTitle>
+                <CardDescription>Have a question? We'd love to hear from you.</CardDescription>
             </SheetHeader>
             <Card className="border-none shadow-none">
               <CardHeader>
