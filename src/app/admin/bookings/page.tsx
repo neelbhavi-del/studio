@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { getBookings } from '@/lib/bookings-data';
 import { BookingsTable } from '@/components/admin/BookingsTable';
 import { Button } from '@/components/ui/button';
@@ -25,9 +26,11 @@ export default async function BookingsPage({
           <h1 className="text-3xl font-bold tracking-tight">Bookings</h1>
           <p className="text-muted-foreground">Track and manage all tour reservations</p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          New Booking
+        <Button asChild>
+          <Link href="/admin/bookings/new">
+            <PlusCircle className="mr-2 h-4 w-4" />
+            New Booking
+          </Link>
         </Button>
       </div>
       
