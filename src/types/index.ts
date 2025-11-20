@@ -33,3 +33,19 @@ export type Enquiry = {
     date: string; // ISO date string
     status: 'new' | 'contacted' | 'booked';
 };
+
+export type Booking = {
+  id: string;
+  customer: {
+    name: string;
+    email: string;
+  };
+  tour: {
+    id: string;
+    title: string;
+  };
+  travelDate: string; // ISO date string
+  totalAmount: number;
+  bookingStatus: 'pending' | 'confirmed' | 'completed' | 'cancelled';
+  paymentStatus: 'paid' | 'unpaid' | 'refunded';
+};

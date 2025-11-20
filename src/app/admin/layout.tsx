@@ -13,7 +13,7 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Globe, Mail, Menu, BarChart } from 'lucide-react';
+import { Globe, Mail, Menu, BarChart, Ticket } from 'lucide-react';
 import Logo from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 
@@ -22,6 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   
   const navItems = [
     { href: '/admin/dashboard', icon: <BarChart />, label: 'Dashboard' },
+    { href: '/admin/bookings', icon: <Ticket />, label: 'Bookings' },
     { href: '/admin/enquiries', icon: <Mail />, label: 'Enquiries' },
     { href: '/admin/tours', icon: <Globe />, label: 'Tour Catalog' },
   ];
