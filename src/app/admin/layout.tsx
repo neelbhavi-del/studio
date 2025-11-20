@@ -13,7 +13,7 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Globe, Mail, Menu, BarChart, Ticket, Home } from 'lucide-react';
+import { Globe, Mail, Menu, BarChart, Ticket } from 'lucide-react';
 import Logo from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 
