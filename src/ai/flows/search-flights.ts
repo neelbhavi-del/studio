@@ -19,7 +19,7 @@ const SearchFlightsInputSchema = z.object({
   to: z.string().describe('The arrival city or airport code (e.g., LAX).'),
   departureDate: z.string().describe('The departure date in YYYY-MM-DD format.'),
   returnDate: z.string().optional().describe('The return date in YYYY-MM-DD format for round trips.'),
-  passengers: z.number().int().min(1).describe('The number of passengers.'),
+  passengers: z.coerce.number().int().min(1).describe('The number of passengers.'),
   flightClass: z.enum(['economy', 'premium', 'business', 'first']).describe('The desired flight class.'),
 });
 export type SearchFlightsInput = z.infer<typeof SearchFlightsInputSchema>;
@@ -54,7 +54,6 @@ const searchFlightsTool = ai.defineTool(
   async (input) => {
     // This is a mock implementation. In a real application, you would
     // call a third-party flight booking API here.
-    console.log('Searching for flights with input:', input);
     
     const airlines = ['JetBlue', 'United', 'Delta', 'American', 'SkyHigh'];
     const flights = Array.from({ length: 5 }).map((_, i) => {
