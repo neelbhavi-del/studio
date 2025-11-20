@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -17,7 +16,6 @@ import {
 import { Globe, Mail, Menu, BarChart, Ticket } from 'lucide-react';
 import Logo from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -85,7 +83,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <Link href="/">Back to Site</Link>
                 </Button>
               </header>
-              <main className="flex-1 p-6">{children}</main>
+              <main className="flex-1">{children}</main>
             </SidebarInset>
           </div>
         </SidebarProvider>
