@@ -260,7 +260,7 @@ export function CreateBookingForm() {
         </div>
         <div className="flex justify-end gap-4">
             <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit" className="bg-orange-500 hover:bg-orange-600 text-white">Create Booking</Button>
+            <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">Create Booking</Button>
         </div>
       </form>
     </Form>
