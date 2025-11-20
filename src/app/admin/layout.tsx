@@ -32,9 +32,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="flex min-h-screen bg-background">
         <Sidebar collapsible="icon" className="border-r">
           <SidebarHeader>
-            <Link href="/admin" className="flex items-center gap-2">
-              <Logo className="w-8 h-8 text-primary" />
-              <span className="text-lg font-semibold font-headline">Admin</span>
+            <Link href="/admin">
+              <div className="flex items-center gap-2">
+                <Logo className="w-8 h-8 text-primary" />
+                <span className="text-lg font-semibold font-headline">Admin</span>
+              </div>
             </Link>
           </SidebarHeader>
           <SidebarContent>
