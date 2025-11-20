@@ -74,7 +74,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Link href="/">Back to Site</Link>
             </Button>
           </header>
-          <main className="flex-1 p-6">{children}</main>
+          <main className="flex-1 py-6 px-4 md:px-6">{children}</main>
         </SidebarInset>
       </div>
     </SidebarProvider>
