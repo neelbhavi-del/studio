@@ -70,6 +70,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Sidebar>
             <SidebarInset className="max-w-full flex-1 flex flex-col">
               <header className="flex h-14 items-center gap-4 border-b bg-background/95 sticky top-0 z-30 px-6">
+                <SidebarTrigger className="hidden md:flex" />
                 <div className='md:hidden'>
                   <SidebarTrigger>
                     <Menu />
