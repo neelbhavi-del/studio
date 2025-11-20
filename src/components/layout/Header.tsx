@@ -7,15 +7,15 @@ import { useState } from "react";
 import Logo from "../icons/Logo";
 import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
-import { Menu, Plane } from "lucide-react";
+import { Menu, Plane, Globe, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "../theme-toggle";
 
 const navLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
-    { href: "/destinations", label: "Destinations" },
-    { href: "/tours", label: "Tours" },
+    { href: "/destinations", label: "Destinations", icon: <Globe className="mr-2 h-4 w-4" /> },
+    { href: "/tours", label: "Tours", icon: <Map className="mr-2 h-4 w-4" /> },
     { href: "/flights", label: "Book Your Flight", icon: <Plane className="mr-2 h-4 w-4" /> },
     { href: "/contact", label: "Contact" },
 ];
