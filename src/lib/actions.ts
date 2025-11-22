@@ -25,6 +25,7 @@ export async function submitEnquiry(values: z.infer<typeof enquirySchema>) {
   try {
     const enquiryData = {
         ...parsed.data,
+        dates: parsed.data.dates || '', // Ensure dates is not undefined
         date: new Date().toISOString(),
         status: 'new' as const,
     };
