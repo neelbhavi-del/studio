@@ -24,8 +24,12 @@ export async function submitEnquiry(values: z.infer<typeof enquirySchema>) {
 
   try {
     const enquiryData = {
-        ...parsed.data,
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone || '', // Ensure phone is not undefined
+        destination: parsed.data.destination,
         dates: parsed.data.dates || '', // Ensure dates is not undefined
+        message: parsed.data.message,
         date: new Date().toISOString(),
         status: 'new' as const,
     };
