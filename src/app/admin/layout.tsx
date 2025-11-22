@@ -40,7 +40,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <header className="flex h-16 items-center gap-4 border-b bg-background/95 sticky top-0 z-30 px-6">
             <Link href="/admin">
                 <div className="flex items-center gap-2">
-                <Logo className="w-8 h-8 text-primary" />
+                
                 <span className="text-lg font-semibold font-headline hidden sm:inline-block">Admin</span>
                 </div>
             </Link>
