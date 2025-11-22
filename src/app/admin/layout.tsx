@@ -17,6 +17,7 @@ import Logo from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
+import { cn } from '@/lib/utils';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -35,65 +36,39 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         enableSystem
         disableTransitionOnChange
     >
-        <SidebarProvider>
-          <div className="flex min-h-screen flex-col bg-background">
-             <header className="flex h-14 items-center gap-4 border-b bg-background/95 sticky top-0 z-30 px-6">
-                <div className='hidden md:flex'>
-                  <SidebarTrigger />
+        <div className="flex min-h-screen flex-col bg-background">
+            <header className="flex h-16 items-center gap-4 border-b bg-background/95 sticky top-0 z-30 px-6">
+            <Link href="/admin">
+                <div className="flex items-center gap-2">
+                <Logo className="w-8 h-8 text-primary" />
+                <span className="text-lg font-semibold font-headline hidden sm:inline-block">Admin</span>
                 </div>
-                <Link href="/admin" className="md:hidden">
-                  <div className="flex items-center gap-2">
-                    <Logo className="w-8 h-8 text-primary" />
-                    <span className="text-lg font-semibold font-headline">Admin</span>
-                  </div>
+            </Link>
+
+            <nav className="flex items-center space-x-4 lg:space-x-6 mx-auto">
+                {navItems.map((item) => (
+                <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                    'flex items-center text-sm font-medium transition-colors hover:text-primary',
+                    pathname.startsWith(item.href) ? 'text-primary' : 'text-muted-foreground'
+                    )}
+                >
+                    {item.icon}
+                    <span className="ml-2 hidden sm:inline-block">{item.label}</span>
                 </Link>
-                <div className='md:hidden ml-auto'>
-                  <SidebarTrigger>
-                    <Menu />
-                  </SidebarTrigger>
-                </div>
-                <div className="hidden md:flex flex-1 items-center justify-end space-x-2">
-                   <h1 className="text-lg font-semibold flex-1">
-                    {navItems.find(item => pathname.startsWith(item.href))?.label || 'Admin'}
-                  </h1>
-                  <Button asChild variant="outline">
-                    <Link href="/">Back to Site</Link>
-                  </Button>
-                </div>
-              </header>
-              <div className="flex flex-1">
-                <Sidebar collapsible="icon" className="border-r">
-                <SidebarHeader>
-                  <Link href="/admin">
-                    <div className="flex items-center gap-2">
-                      <Logo className="w-8 h-8 text-primary" />
-                      <span className="text-lg font-semibold font-headline">Admin</span>
-                    </div>
-                  </Link>
-                </SidebarHeader>
-                <SidebarContent>
-                  <SidebarMenu>
-                    {navItems.map((item) => (
-                      <SidebarMenuItem key={item.href}>
-                        <SidebarMenuButton
-                          asChild
-                          isActive={pathname.startsWith(item.href)}
-                          tooltip={{ children: item.label }}
-                        >
-                          <Link href={item.href}>
-                            {item.icon}
-                            <span>{item.label}</span>
-                          </Link>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    ))}
-                  </SidebarMenu>
-                </SidebarContent>
-              </Sidebar>
-              <main className="flex-1 p-6">{children}</main>
+                ))}
+            </nav>
+
+            <div className="flex items-center justify-end space-x-2">
+                <Button asChild variant="outline">
+                <Link href="/">Back to Site</Link>
+                </Button>
             </div>
-          </div>
-        </SidebarProvider>
+            </header>
+            <main className="flex-1 p-6">{children}</main>
+        </div>
         <Toaster />
     </ThemeProvider>
   );
