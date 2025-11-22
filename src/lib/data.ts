@@ -272,3 +272,18 @@ export async function getCategories(): Promise<Category[]> {
     { id: 'cat5', name: 'Nature' },
   ];
 }
+
+export async function addTour(tourData: Omit<Tour, 'id'>): Promise<Tour> {
+    const newTour: Tour = {
+        id: `tour_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
+        ...tourData
+    };
+    
+    // Add to the beginning of the array so it appears first
+    tours.unshift(newTour);
+    
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 300));
+    
+    return newTour;
+}

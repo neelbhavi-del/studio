@@ -7,7 +7,8 @@ import type { GenerateItineraryInput } from '@/ai/flows/generate-itinerary';
 import { addEnquiry } from './firebase';
 import { addBooking } from './bookings-data';
 import { revalidatePath } from 'next/cache';
-import type { Booking } from '@/types';
+import type { Booking, Tour } from '@/types';
+import { addTour } from './data';
 
 // Enquiry Form Action
 const enquirySchema = z.object({
@@ -26,14 +27,13 @@ export async function submitEnquiry(values: z.infer<typeof enquirySchema>) {
   }
 
   try {
-    // Pass the parsed data directly, sanitization will happen in the firebase function
     await addEnquiry({
-        name: parsed.data.name || '',
-        email: parsed.data.email || '',
-        phone: parsed.data.phone || '',
-        destination: parsed.data.destination || '',
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        destination: parsed.data.destination,
         dates: parsed.data.dates || '',
-        message: parsed.data.message || '',
+        message: parsed.data.message,
         date: new Date().toISOString(),
         status: 'new',
     });
@@ -130,5 +130,54 @@ export async function createBookingAction(values: z.infer<typeof bookingSchema>)
   } catch (error) {
     console.error('Failed to create booking:', error);
     return { success: false, error: 'Failed to save booking. Please try again later.' };
+  }
+}
+
+// Tour Form Action
+const tourSchema = z.object({
+  title: z.string().min(5),
+  category: z.string().min(1),
+  price: z.coerce.number().min(0),
+  rating: z.coerce.number().min(0).max(5),
+  reviews: z.coerce.number().int().min(0),
+  duration: z.coerce.number().int().min(1),
+  groupSize: z.coerce.number().int().min(1),
+  languages: z.string(),
+  image: z.string().min(1),
+  description: z.string().min(20),
+  highlights: z.string(),
+  inclusions: z.string(),
+  meetingPoint: z.string().min(5),
+});
+
+
+export async function createTourAction(values: z.infer<typeof tourSchema>) {
+  const parsed = tourSchema.safeParse(values);
+  if (!parsed.success) {
+    console.error('Validation failed', parsed.error.flatten().fieldErrors);
+    return { success: false, error: 'Invalid data provided.' };
+  }
+
+  try {
+    const newTourData: Omit<Tour, 'id'> = {
+      ...parsed.data,
+      languages: parsed.data.languages.split(',').map(s => s.trim()),
+      details: {
+        highlights: parsed.data.highlights.split('\n').map(s => s.trim()).filter(s => s),
+        inclusions: parsed.data.inclusions.split('\n').map(s => s.trim()).filter(s => s),
+        meetingPoint: parsed.data.meetingPoint,
+      }
+    };
+    
+    await addTour(newTourData);
+
+    revalidatePath('/admin/tours');
+    revalidatePath('/tours');
+    revalidatePath('/');
+    
+    return { success: true };
+  } catch (error) {
+    console.error('Failed to create tour:', error);
+    return { success: false, error: 'Failed to save tour. Please try again later.' };
   }
 }
