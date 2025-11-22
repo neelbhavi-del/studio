@@ -24,7 +24,18 @@ const ENQUIRIES_COLLECTION = 'enquiries';
 // Function to add an enquiry to Firestore
 export async function addEnquiry(enquiry: Omit<Enquiry, 'id'>) {
   try {
-    const docRef = await addDoc(collection(db, ENQUIRIES_COLLECTION), enquiry);
+    // Ensure all fields are defined to prevent Firestore errors
+    const sanitizedEnquiry = {
+      name: enquiry.name || '',
+      email: enquiry.email || '',
+      phone: enquiry.phone || '',
+      destination: enquiry.destination || '',
+      dates: enquiry.dates || '',
+      message: enquiry.message || '',
+      date: enquiry.date || new Date().toISOString(),
+      status: enquiry.status || 'new',
+    };
+    const docRef = await addDoc(collection(db, ENQUIRIES_COLLECTION), sanitizedEnquiry);
     return docRef.id;
   } catch (e) {
     console.error("Error adding document: ", e);
@@ -36,12 +47,11 @@ export async function addEnquiry(enquiry: Omit<Enquiry, 'id'>) {
 export async function getEnquiries(): Promise<Enquiry[]> {
   try {
     const querySnapshot = await getDocs(collection(db, ENQUIRIES_COLLECTION));
-    const enquiries: Enquiry[] = [];
-    querySnapshot.forEach((doc) => {
-      enquiries.push({ id: doc.id, ...doc.data() } as Enquiry);
-    });
-    // sort by date descending
-    return enquiries.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    const enquiries = querySnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    } as Enquiry));
+    return enquiries;
   } catch (e) {
     console.error("Error getting documents: ", e);
     // In a real app, you'd want more robust error handling.
