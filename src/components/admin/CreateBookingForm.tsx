@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -15,11 +16,13 @@ import {
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon } from 'lucide-react';
+import { CalendarIcon, Loader2 } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { useRouter } from 'next/navigation';
+import { createBookingAction } from '@/lib/actions';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   tourId: z.string().min(1, { message: 'Please select a tour.' }),
@@ -49,6 +52,7 @@ const mockCustomers = [
 
 export function CreateBookingForm() {
   const router = useRouter();
+  const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -61,11 +65,21 @@ export function CreateBookingForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // In a real app, you would submit this to your backend
-    console.log(values);
-    // For demo purposes, we'll just redirect back to the bookings page
-    router.push('/admin/bookings');
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const result = await createBookingAction(values);
+    if (result.success) {
+      toast({
+        title: 'Booking Created!',
+        description: 'The new booking has been added successfully.',
+      });
+      router.push('/admin/bookings');
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Uh oh! Something went wrong.',
+        description: result.error || 'There was a problem creating the booking.',
+      });
+    }
   }
 
   return (
@@ -229,7 +243,7 @@ export function CreateBookingForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="unpaid">Pending</SelectItem>
+                    <SelectItem value="unpaid">Unpaid</SelectItem>
                     <SelectItem value="paid">Paid</SelectItem>
                     <SelectItem value="refunded">Refunded</SelectItem>
                   </SelectContent>
@@ -251,6 +265,7 @@ export function CreateBookingForm() {
                       className="resize-y"
                       {...field}
                     />
+
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -260,7 +275,10 @@ export function CreateBookingForm() {
         </div>
         <div className="flex justify-end gap-4">
             <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
-            <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">Create Booking</Button>
+            <Button type="submit" disabled={form.formState.isSubmitting} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              {form.formState.isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Create Booking
+            </Button>
         </div>
       </form>
     </Form>

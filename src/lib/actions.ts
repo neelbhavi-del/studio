@@ -1,10 +1,13 @@
+
 'use server';
 
 import { z } from 'zod';
 import { generateItinerary } from '@/ai/flows/generate-itinerary';
 import type { GenerateItineraryInput } from '@/ai/flows/generate-itinerary';
 import { addEnquiry } from './firebase';
+import { addBooking } from './bookings-data';
 import { revalidatePath } from 'next/cache';
+import type { Booking } from '@/types';
 
 // Enquiry Form Action
 const enquirySchema = z.object({
@@ -25,7 +28,12 @@ export async function submitEnquiry(values: z.infer<typeof enquirySchema>) {
   try {
     // Pass the parsed data directly, sanitization will happen in the firebase function
     await addEnquiry({
-        ...parsed.data,
+        name: parsed.data.name || '',
+        email: parsed.data.email || '',
+        phone: parsed.data.phone || '',
+        destination: parsed.data.destination || '',
+        dates: parsed.data.dates || '',
+        message: parsed.data.message || '',
         date: new Date().toISOString(),
         status: 'new',
     });
@@ -60,4 +68,67 @@ export async function generateItineraryAction(values: GenerateItineraryInput) {
         console.error('Error generating itinerary:', error);
         return { error: 'There was an issue generating your itinerary with AI. Please try again.' };
     }
+}
+
+// Booking Form Action
+const bookingSchema = z.object({
+  tourId: z.string().min(1),
+  customerId: z.string().min(1),
+  travelDate: z.date(),
+  participants: z.coerce.number().int().min(1),
+  totalAmount: z.coerce.number().min(0),
+  paidAmount: z.coerce.number().min(0),
+  bookingStatus: z.enum(['pending', 'confirmed', 'completed', 'cancelled']),
+  paymentStatus: z.enum(['unpaid', 'paid', 'refunded']),
+  specialRequests: z.string().optional(),
+});
+
+// Mock data, in a real app this would come from your database
+const mockTours = [
+  { id: '1', title: 'Eiffel Tower Summit & City Tour' },
+  { id: '2', title: 'Ancient Rome: Colosseum, Roman Forum & Palatine Hill' },
+  { id: '3', title: "Kyoto's Temples and Geishas of Gion" },
+];
+
+const mockCustomers = [
+  { id: 'cust1', name: 'John Doe', email: 'john.doe@example.com' },
+  { id: 'cust2', name: 'Jane Smith', email: 'jane.smith@example.com' },
+  { id: 'cust3', name: 'Peter Jones', email: 'peter.jones@example.com' },
+];
+
+export async function createBookingAction(values: z.infer<typeof bookingSchema>) {
+  const parsed = bookingSchema.safeParse(values);
+  if (!parsed.success) {
+    return { success: false, error: 'Invalid data provided.' };
+  }
+
+  const tour = mockTours.find(t => t.id === parsed.data.tourId);
+  const customer = mockCustomers.find(c => c.id === parsed.data.customerId);
+
+  if (!tour || !customer) {
+    return { success: false, error: 'Invalid tour or customer.' };
+  }
+
+  try {
+    const newBooking: Omit<Booking, 'id'> = {
+      customer: {
+        name: customer.name,
+        email: customer.email
+      },
+      tour: {
+        id: tour.id,
+        title: tour.title,
+      },
+      travelDate: parsed.data.travelDate.toISOString(),
+      totalAmount: parsed.data.totalAmount,
+      bookingStatus: parsed.data.bookingStatus,
+      paymentStatus: parsed.data.paymentStatus,
+    };
+    await addBooking(newBooking);
+    revalidatePath('/admin/bookings');
+    return { success: true };
+  } catch (error) {
+    console.error('Failed to create booking:', error);
+    return { success: false, error: 'Failed to save booking. Please try again later.' };
+  }
 }
