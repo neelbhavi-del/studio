@@ -10,12 +10,13 @@ import { placeholderImages } from '@/lib/placeholder-images';
 import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 export default async function Home() {
   const featuredTours = await getTours({ limit: 4 });
@@ -25,23 +26,23 @@ export default async function Home() {
     <div className="flex flex-col">
       {/* Floating Enquiry Form */}
       <div className="fixed bottom-4 right-4 z-50">
-        <Sheet>
-          <SheetTrigger asChild>
+        <Dialog>
+          <DialogTrigger asChild>
             <Button size="lg" className="rounded-full shadow-lg bg-accent text-accent-foreground hover:bg-accent/90 animate-pulse">
               <Mail className="mr-2 h-5 w-5" />
               Quick Enquiry
             </Button>
-          </SheetTrigger>
-          <SheetContent className="w-full sm:max-w-md">
-             <SheetHeader>
-                <SheetTitle>Quick Enquiry</SheetTitle>
-                <CardDescription>Have a question? We'd love to hear from you.</CardDescription>
-            </SheetHeader>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+             <DialogHeader>
+                <DialogTitle>Quick Enquiry</DialogTitle>
+                <DialogDescription>Have a question? We'd love to hear from you.</DialogDescription>
+            </DialogHeader>
             <div className="py-4">
                 <EnquiryForm />
             </div>
-          </SheetContent>
-        </Sheet>
+          </DialogContent>
+        </Dialog>
       </div>
 
 
